@@ -46,7 +46,7 @@ function getReleaseIdFromUrl(url) {
  */
 function getDiscogsRelease(releaseId) {
   return new Promise((resolve) => {
-    const discogs = new Discogs(AGENT);
+    const discogs = new Discogs(AGENT, { userToken: process.env.DISCOGS_USER_TOKEN });
     const db = discogs.database();
 
     db.getRelease(releaseId, (err, data) => {

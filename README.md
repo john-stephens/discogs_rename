@@ -15,6 +15,24 @@ These packages will need to be installed before using this script.
 
 * node
 
+### Discogs token
+
+1. Sign in to Discogs and open [Developer settings](https://www.discogs.com/settings/developers).
+2. Generate a personal access token and copy it.
+3. Copy `.env.example` to `.env` in the project directory:
+
+   ```sh
+   cp .env.example .env
+   ```
+
+4. In `.env`, replace the placeholder with your token:
+
+   ```env
+   DISCOGS_USER_TOKEN=your_token_here
+   ```
+
+The script loads `.env` when it starts. Keep your token private; `.env` is ignored by Git.
+
 ### Basic Usage
 `discogs_rename {DISCOGS_RELEASE_URL} {AUDIO_FILES}`
 
